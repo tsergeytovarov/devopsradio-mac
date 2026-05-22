@@ -31,7 +31,7 @@ Distributed as an ad-hoc-signed DMG. No Apple Developer Program account needed.
 ### Homebrew Cask (recommended)
 
 ```bash
-brew tap tsergeytovarov/devopsradio https://github.com/tsergeytovarov/devopsradio-mac
+brew tap tsergeytovarov/devopsradio-mac https://github.com/tsergeytovarov/devopsradio-mac
 brew install --cask devopsradio
 ```
 
