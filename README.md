@@ -11,6 +11,9 @@ Native menu bar app for [devopsradio.ru](https://devopsradio.ru/) — AI-generat
 - Auto on/off schedule (e.g., 9–18 on weekdays)
 - Global hotkeys (rebindable)
 - Media-key support (Play/Pause from keyboard, Now Playing on Lock Screen / Control Center)
+- Launch at login (toggle in Settings → Startup)
+- Russian + English UI (follows system language)
+- Brutalist CLI-style design matching [devopsradio.ru](https://devopsradio.ru)
 
 ## Install
 
