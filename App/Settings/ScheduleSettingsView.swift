@@ -3,8 +3,6 @@ import SwiftUI
 struct ScheduleSettingsView: View {
     @EnvironmentObject var controller: ScheduleController
 
-    private static let weekdayShortNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
-
     var body: some View {
         Form {
             Toggle("Enable schedule", isOn: $controller.schedule.enabled)
@@ -26,7 +24,7 @@ struct ScheduleSettingsView: View {
                                 else    { controller.schedule.weekdays.remove(idx) }
                             }
                         )) {
-                            Text(Self.weekdayShortNames[idx - 1])
+                            Text(Calendar.current.veryShortWeekdaySymbols[idx - 1])
                                 .font(.caption2)
                         }
                         .toggleStyle(.button)
