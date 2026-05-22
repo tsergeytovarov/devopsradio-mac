@@ -10,6 +10,8 @@ struct SettingsScene: View {
             StartupSettingsView()
                 .tabItem { Label("Startup", systemImage: "power") }
         }
-        .frame(width: 520, height: 340)
+        .frame(width: 520, height: 360)
+        .background(Color.voidBlack)
+        .font(BrutalFont.body)
     }
 }
