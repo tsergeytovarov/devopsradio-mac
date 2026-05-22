@@ -1,0 +1,75 @@
+import SwiftUI
+
+struct ControlsView: View {
+    @EnvironmentObject var engine: RadioEngine
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            statusRow
+            Divider()
+            playButton
+            Divider()
+            volumeBlock
+            Divider()
+            footer
+        }
+        .padding(14)
+    }
+
+    // MARK: - Status row
+    private var statusRow: some View {
+        HStack(spacing: 8) {
+            Circle()
+                .fill(stateColor)
+                .frame(width: 10, height: 10)
+            Text(stateLabel)
+                .font(.caption.bold())
+            Spacer()
+        }
+    }
+
+    private var stateColor: Color {
+        if engine.isBuffering { return .orange }
+        return engine.isPlaying ? .green : .gray
+    }
+
+    private var stateLabel: String {
+        if engine.isBuffering { return "RECONNECTING…" }
+        return engine.isPlaying ? "LIVE" : "OFF"
+    }
+
+    // MARK: - Play
+    private var playButton: some View {
+        Button(action: { engine.toggle() }) {
+            HStack {
+                Image(systemName: engine.isPlaying ? "stop.fill" : "play.fill")
+                Text(engine.isPlaying ? "Stop" : "Play")
+                    .font(.headline)
+                Spacer()
+            }
+            .padding(.vertical, 6)
+            .padding(.horizontal, 10)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 8).fill(Color.accentColor.opacity(0.18)))
+        }
+        .buttonStyle(.plain)
+        .keyboardShortcut(.space, modifiers: [])
+    }
+
+    // MARK: - Volume
+    private var volumeBlock: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Volume").font(.caption).foregroundStyle(.secondary)
+            Slider(value: $engine.mainVolume, in: 0...1)
+        }
+    }
+
+    // MARK: - Footer
+    private var footer: some View {
+        HStack {
+            Spacer()
+            Button("Quit") { NSApplication.shared.terminate(nil) }
+                .keyboardShortcut("q", modifiers: .command)
+        }
+    }
+}
