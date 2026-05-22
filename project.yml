@@ -49,46 +49,16 @@ targets:
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.network.client: true
-        com.apple.security.application-groups:
-          - group.dev.devopsradio.menubar
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.devopsradio.menubar
     dependencies:
-      - target: DevOpsRadioWidget
       - package: KeyboardShortcuts
-  DevOpsRadioWidget:
-    type: app-extension
-    platform: macOS
-    sources:
-      - path: Widget
-        excludes:
-          - "Info.plist"
-          - "DevOpsRadioWidget.entitlements"
-      - path: Shared
-    info:
-      path: Widget/Info.plist
-      properties:
-        CFBundleDisplayName: DevOpsRadio Widget
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.widgetkit-extension
-    entitlements:
-      path: Widget/DevOpsRadioWidget.entitlements
-      properties:
-        com.apple.security.app-sandbox: true
-        com.apple.security.application-groups:
-          - group.dev.devopsradio.menubar
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.devopsradio.menubar.Widget
 schemes:
   DevOpsRadio:
     build:
       targets:
         DevOpsRadio: all
-        DevOpsRadioWidget: all
     run:
       config: Debug
     test:
