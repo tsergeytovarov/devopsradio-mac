@@ -1,19 +1,24 @@
 import SwiftUI
 
-/// 14-cell ASCII volume bar. `▓` for filled cells, `░` for empty.
-/// Tap or drag anywhere along the bar to set the value.
+/// ASCII volume bar that adapts its cell count to the available width.
+/// `▓` for filled cells, `░` for empty. Tap or drag anywhere to set value.
 struct ASCIIVolumeBar: View {
     @Binding var value: Float          // 0.0 ... 1.0
-    private let cellCount = 14
+
+    /// Approx render width of the block glyphs `▓░` for SF Mono at 12pt.
+    private let glyphWidth: CGFloat = 7.5
+    private let horizontalPadding: CGFloat = 10
 
     var body: some View {
         GeometryReader { geo in
+            let usableWidth = max(geo.size.width - horizontalPadding * 2, 1)
+            let cellCount = max(10, Int(floor(usableWidth / glyphWidth)))
             ZStack(alignment: .leading) {
                 Color.elevateBlack
-                Text(barString)
+                Text(barString(cellCount: cellCount))
                     .font(BrutalFont.body)
                     .foregroundStyle(Color.brutalGreen)
-                    .padding(.horizontal, 10)
+                    .padding(.horizontal, horizontalPadding)
                     .padding(.vertical, 6)
             }
             .brutalBorder()
@@ -40,7 +45,7 @@ struct ASCIIVolumeBar: View {
         .frame(height: 28)
     }
 
-    private var barString: String {
+    private func barString(cellCount: Int) -> String {
         let clamped = max(0, min(1, value))
         let filled = Int((Float(cellCount) * clamped).rounded())
         return String(repeating: "▓", count: filled) + String(repeating: "░", count: cellCount - filled)
