@@ -121,6 +121,13 @@
         "ru" : { "stringUnit" : { "state" : "translated", "value" : "Запуск при входе в систему" } }
       }
     },
+    "Live status + quick play/stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Live status + quick play/stop" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Эфир и быстрый play/stop" } }
+      }
+    },
     "Next start in %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -140,6 +147,13 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "OFF" } },
         "ru" : { "stringUnit" : { "state" : "translated", "value" : "ВЫКЛ" } }
+      }
+    },
+    "PLAY" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "PLAY" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "ИГРАТЬ" } }
       }
     },
     "Open System Settings → General → Login Items to manage this manually." : {
@@ -217,6 +231,13 @@
       "localizations" : {
         "en" : { "stringUnit" : { "state" : "translated", "value" : "Stop" } },
         "ru" : { "stringUnit" : { "state" : "translated", "value" : "Стоп" } }
+      }
+    },
+    "STOP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "STOP" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "СТОП" } }
       }
     },
     "Toggle Cafe ASMR:" : {
