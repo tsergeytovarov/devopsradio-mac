@@ -8,16 +8,19 @@ struct ControlsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             statusRow
-            Divider()
+            divider
             playButton
-            Divider()
-            volumeBlock
-            Divider()
+            divider
+            volumeBlock(title: "Volume", value: $engine.mainVolume)
+            divider
             asmrBlock
-            Divider()
+            divider
             footer
         }
         .padding(14)
+        .background(Color.voidBlack)
+        .foregroundStyle(Color.white)
+        .font(BrutalFont.body)
     }
 
     // MARK: - Status row
@@ -25,88 +28,116 @@ struct ControlsView: View {
         HStack(spacing: 8) {
             Circle()
                 .fill(stateColor)
-                .frame(width: 10, height: 10)
+                .frame(width: 8, height: 8)
             Text(stateLabel)
-                .font(.caption.bold())
+                .font(BrutalFont.title)
+                .foregroundStyle(stateColor)
             Spacer()
             if let n = status.listeners {
                 Text("\(n) listener")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(BrutalFont.label)
+                    .foregroundStyle(Color.brutalMuted)
             }
         }
     }
 
     private var stateColor: Color {
-        if engine.isBuffering { return .orange }
-        return engine.isPlaying ? .green : .gray
+        if engine.isBuffering { return .brutalYellow }
+        return engine.isPlaying ? .brutalGreen : .brutalMuted
     }
 
-    private var stateLabel: String {
+    private var stateLabel: LocalizedStringKey {
         if engine.isBuffering { return "RECONNECTING…" }
         return engine.isPlaying ? "LIVE" : "OFF"
     }
 
-    // MARK: - Play
+    // MARK: - Play button
     private var playButton: some View {
         Button(action: { engine.toggle() }) {
             HStack {
-                Image(systemName: engine.isPlaying ? "stop.fill" : "play.fill")
-                Text(engine.isPlaying ? "Stop" : "Play")
-                    .font(.headline)
+                Spacer()
+                Text(engine.isPlaying ? "[ ◼ \(NSLocalizedString("Stop", comment: "")) ]" : "[ ▶ \(NSLocalizedString("Play", comment: "")) ]")
+                    .font(BrutalFont.title)
+                    .foregroundStyle(Color.brutalGreen)
+                    .padding(.vertical, 8)
                 Spacer()
             }
-            .padding(.vertical, 6)
-            .padding(.horizontal, 10)
-            .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 8).fill(Color.accentColor.opacity(0.18)))
+            .background(Color.elevateBlack)
+            .brutalBorder(color: Color.brutalGreen)
         }
         .buttonStyle(.plain)
         .keyboardShortcut(.space, modifiers: [])
     }
 
-    // MARK: - Main volume
-    private var volumeBlock: some View {
+    // MARK: - Volume block
+    private func volumeBlock(title: LocalizedStringKey, value: Binding<Float>) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Volume").font(.caption).foregroundStyle(.secondary)
-            Slider(value: $engine.mainVolume, in: 0...1)
+            HStack {
+                Text("> ").foregroundStyle(Color.brutalGreen) + Text(title).foregroundStyle(Color.brutalMuted)
+                Spacer()
+                Text("\(Int(value.wrappedValue * 100))%")
+                    .foregroundStyle(Color.brutalGreen)
+            }
+            .font(BrutalFont.label)
+            ASCIIVolumeBar(value: value)
         }
     }
 
-    // MARK: - ASMR
+    // MARK: - ASMR block
     private var asmrBlock: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Ambient layers").font(.caption).foregroundStyle(.secondary)
+                Text("> ").foregroundStyle(Color.brutalGreen) + Text("Ambient layers").foregroundStyle(Color.brutalMuted)
                 Spacer()
                 if !engine.isPlaying {
                     Text("requires Play")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(Color.brutalMuted)
                 }
             }
-            Toggle(isOn: $engine.keyboardOn) {
-                Label("Keyboard ASMR", systemImage: "keyboard")
-            }
-            Toggle(isOn: $engine.cafeOn) {
-                Label("Cafe Ambience", systemImage: "cup.and.saucer")
-            }
+            .font(BrutalFont.label)
+
+            ASCIICheckbox(isOn: $engine.keyboardOn, label: "Keyboard ASMR", enabled: engine.isPlaying)
+            ASCIICheckbox(isOn: $engine.cafeOn, label: "Cafe Ambience", enabled: engine.isPlaying)
+
+            // ASMR volume sub-block
             VStack(alignment: .leading, spacing: 4) {
-                Text("ASMR volume").font(.caption).foregroundStyle(.secondary)
-                Slider(value: $engine.asmrVolume, in: 0...1)
+                HStack {
+                    Text("> ").foregroundStyle(Color.brutalGreen) + Text("ASMR volume").foregroundStyle(Color.brutalMuted)
+                    Spacer()
+                    Text("\(Int(engine.asmrVolume * 100))%")
+                        .foregroundStyle(engine.isPlaying ? Color.brutalGreen : Color.brutalMuted)
+                }
+                .font(BrutalFont.label)
+                ASCIIVolumeBar(value: $engine.asmrVolume)
+                    .opacity(engine.isPlaying ? 1.0 : 0.5)
+                    .disabled(!engine.isPlaying)
             }
         }
-        .disabled(!engine.isPlaying)
-        .opacity(engine.isPlaying ? 1.0 : 0.5)
     }
 
     // MARK: - Footer
     private var footer: some View {
         HStack {
-            Button("Settings…") { openSettings() }
+            footerButton("[ Settings… ]") { openSettings() }
             Spacer()
-            Button("Quit") { NSApplication.shared.terminate(nil) }
+            footerButton("[ Quit ]") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q", modifiers: .command)
         }
+    }
+
+    private func footerButton(_ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(label)
+                .font(BrutalFont.label)
+                .foregroundStyle(Color.brutalMuted)
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Divider
+    private var divider: some View {
+        Rectangle()
+            .fill(Color.brutalBorder)
+            .frame(height: 1)
     }
 }
