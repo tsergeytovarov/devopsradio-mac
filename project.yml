@@ -54,15 +54,31 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.devopsradio.menubar
     dependencies:
       - package: KeyboardShortcuts
+  DevOpsRadioTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: App/Tests
+    dependencies:
+      - target: DevOpsRadio
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: dev.devopsradio.menubar.Tests
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/DevOpsRadio.app/Contents/MacOS/DevOpsRadio
 schemes:
   DevOpsRadio:
     build:
       targets:
         DevOpsRadio: all
+        DevOpsRadioTests: [test]
     run:
       config: Debug
     test:
       config: Debug
+      targets:
+        - DevOpsRadioTests
     archive:
       config: Release
     profile:
