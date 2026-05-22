@@ -2,6 +2,48 @@
   "sourceLanguage" : "en",
   "version" : "1.0",
   "strings" : {
+    "About" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "About" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "О приложении" } }
+      }
+    },
+    "Original project" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Original project" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Оригинальный проект" } }
+      }
+    },
+    "by @boombick (Andrey Sinitsyn)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "by @boombick (Andrey Sinitsyn)" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "от @boombick (Андрей Синицын)" } }
+      }
+    },
+    "This client" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "This client" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Этот клиент" } }
+      }
+    },
+    "Unofficial native macOS client. MIT licensed." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unofficial native macOS client. MIT licensed." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Неофициальный нативный macOS-клиент. Лицензия MIT." } }
+      }
+    },
+    "Version %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version %@" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Версия %@" } }
+      }
+    },
     "ASMR volume" : {
       "extractionState" : "manual",
       "localizations" : {
