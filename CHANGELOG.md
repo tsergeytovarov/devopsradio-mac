@@ -5,6 +5,21 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.1.0/),
 проект придерживается [семантического версионирования](https://semver.org/lang/ru/).
 
+## [0.3.0] — 2026-05-22
+
+### Добавлено
+- Десктоп-виджет с двумя размерами (Small, Medium). Показывает статус эфира (LIVE / OFF), количество слушателей и uptime стрима (на medium-варианте). Кнопка `[ ⏯ PLAY/STOP ]` управляет host-плеером.
+- URL-схема `devopsradiomac://` для управления приложением. Доступные действия: `devopsradiomac://play`, `devopsradiomac://stop`, `devopsradiomac://toggle`. Можно вызывать из терминала через `open "devopsradiomac://toggle"` или из других приложений (Shortcuts, Alfred и т.д.).
+
+### Изменено
+- `Theme.swift` и `Localizable.xcstrings` переехали в `Shared/`, чтобы виджет читал те же палитру/шрифты/переводы что и host.
+- Обработка URL через `NSApplicationDelegate.application(_:open:)` вместо `NSAppleEventManager` — стандартный modern-путь, работает в sandbox.
+
+### Известные ограничения
+- Виджет не знает текущее состояние плеера host'а (играет ли сейчас музыка) — показывает только статус эфира на сервере. Это компромисс из-за отсутствия App Group entitlement (требует Apple Developer Team).
+- Кнопка `[ ⏯ PLAY/STOP ]` — fire-and-forget toggle, лейбл не меняется. Нажал — переключил.
+- При клике на кнопку host-приложение получает фокус на доли секунды — это side-effect macOS URL handler'а. Если host не запущен, клик запускает его (задержка ~1-2 секунды до старта аудио).
+
 ## [0.2.0] — 2026-05-22
 
 ### Добавлено
