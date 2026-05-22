@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ControlsView: View {
     @EnvironmentObject var engine: RadioEngine
+    @EnvironmentObject var status: StatusService
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -25,6 +26,11 @@ struct ControlsView: View {
             Text(stateLabel)
                 .font(.caption.bold())
             Spacer()
+            if let n = status.listeners {
+                Text("\(n) listener\(n == 1 ? "" : "s")")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
