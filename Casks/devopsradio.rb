@@ -1,6 +1,6 @@
 cask "devopsradio" do
-  version "0.3.0"
-  sha256 "2f7153f8a5e4fcb5bac066a7ff03b63217c4bd2e1b6a6926ab02a99bd543487d"
+  version "0.3.1"
+  sha256 "a99739c81c1e04762c35c67331a246bea9dd89d70ed29562e5b0b8e0a084c325"
 
   url "https://github.com/tsergeytovarov/devopsradio-mac/releases/download/v#{version}/DevOpsRadio-v#{version}.dmg",
       verified: "github.com/tsergeytovarov/devopsradio-mac/"
