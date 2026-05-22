@@ -44,51 +44,58 @@ struct WidgetEntryView: View {
 
     // MARK: - Pieces
     private var statusRow: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 6) {
             Circle()
                 .fill(isLive ? Color.brutalGreen : Color.brutalMuted)
                 .frame(width: 8, height: 8)
             Text(isLive ? "LIVE" : "OFF")
-                .font(BrutalFont.title)
+                .font(family == .systemSmall ? BrutalFont.body : BrutalFont.title)
                 .foregroundStyle(isLive ? Color.brutalGreen : Color.brutalMuted)
-            Spacer()
-            if let n = entry.source?.listeners {
-                Text("\(n) listener")
-                    .font(BrutalFont.label)
-                    .foregroundStyle(Color.brutalMuted)
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            // For small we drop the "listener" word and show just the number.
+            // For medium we keep the full plural-aware string + uptime.
+            if family == .systemSmall {
+                if let n = entry.source?.listeners {
+                    Text("\(n)")
+                        .font(BrutalFont.label)
+                        .foregroundStyle(Color.brutalMuted)
+                        .monospacedDigit()
+                } else {
+                    Text("—")
+                        .font(BrutalFont.label)
+                        .foregroundStyle(Color.brutalMuted)
+                }
             } else {
-                Text("—")
-                    .font(BrutalFont.label)
-                    .foregroundStyle(Color.brutalMuted)
-            }
-            if family == .systemMedium, let uptime = uptimeString {
-                Text(uptime)
-                    .font(BrutalFont.label)
-                    .foregroundStyle(Color.brutalMuted)
-                    .monospacedDigit()
+                if let n = entry.source?.listeners {
+                    Text("\(n) listener")
+                        .font(BrutalFont.label)
+                        .foregroundStyle(Color.brutalMuted)
+                        .lineLimit(1)
+                } else {
+                    Text("—")
+                        .font(BrutalFont.label)
+                        .foregroundStyle(Color.brutalMuted)
+                }
+                if let uptime = uptimeString {
+                    Text(uptime)
+                        .font(BrutalFont.label)
+                        .foregroundStyle(Color.brutalMuted)
+                        .monospacedDigit()
+                }
             }
         }
     }
 
     private var toggleButton: some View {
         Link(destination: URL(string: "devopsradiomac://toggle")!) {
-            HStack(spacing: 6) {
-                Spacer(minLength: 0)
-                Text("[ ⏯ ")
-                    .font(BrutalFont.title)
-                    .foregroundStyle(Color.brutalGreen)
-                Text("PLAY/STOP")
-                    .font(BrutalFont.title)
-                    .foregroundStyle(Color.brutalGreen)
-                Text(" ]")
-                    .font(BrutalFont.title)
-                    .foregroundStyle(Color.brutalGreen)
-                Spacer(minLength: 0)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 10)
-            .background(Color.elevateBlack)
-            .brutalBorder(color: Color.brutalGreen)
+            Image(systemName: "playpause.fill")
+                .font(.system(size: 28, weight: .bold))
+                .foregroundStyle(Color.brutalGreen)
+                .frame(maxWidth: .infinity, minHeight: 56)
+                .background(Color.elevateBlack)
+                .brutalBorder(color: Color.brutalGreen)
+                .accessibilityLabel("Play / Stop")
         }
     }
 
@@ -98,6 +105,7 @@ struct WidgetEntryView: View {
             Text("DevOpsRadio").foregroundStyle(Color.brutalMuted)
         }
         .font(BrutalFont.label)
+        .frame(maxWidth: .infinity, alignment: .center)
     }
 
     // MARK: - Derived data
