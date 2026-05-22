@@ -4,10 +4,12 @@ import SwiftUI
 struct DevOpsRadioApp: App {
     @StateObject private var engine = RadioEngine.shared
     @StateObject private var status = StatusService.shared
+    @StateObject private var schedule = ScheduleController.shared
 
     init() {
         NowPlayingController.shared.attach(to: RadioEngine.shared)
         ShortcutsController.shared.attach(to: RadioEngine.shared)
+        ScheduleController.shared.attach(to: RadioEngine.shared)
         StatusService.shared.start(foreground: false)
     }
 
@@ -25,6 +27,7 @@ struct DevOpsRadioApp: App {
         Settings {
             SettingsScene()
                 .environmentObject(engine)
+                .environmentObject(schedule)
         }
     }
 }
