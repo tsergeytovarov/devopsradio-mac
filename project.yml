@@ -59,6 +59,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.devopsradio.menubar
     dependencies:
       - package: KeyboardShortcuts
+      - target: DevOpsRadioWidget
   DevOpsRadioTests:
     type: bundle.unit-test
     platform: macOS
@@ -72,11 +73,39 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.devopsradio.menubar.Tests
         BUNDLE_LOADER: $(TEST_HOST)
         TEST_HOST: $(BUILT_PRODUCTS_DIR)/DevOpsRadio.app/Contents/MacOS/DevOpsRadio
+  DevOpsRadioWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: Widget
+        excludes:
+          - "Info.plist"
+          - "DevOpsRadioWidget.entitlements"
+      - path: Shared
+    resources:
+      - Shared/Resources/Localizable.xcstrings
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: DevOpsRadio Widget
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/DevOpsRadioWidget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.devopsradio.menubar.Widget
 schemes:
   DevOpsRadio:
     build:
       targets:
         DevOpsRadio: all
+        DevOpsRadioWidget: all
         DevOpsRadioTests: [test]
     run:
       config: Debug
