@@ -1,7 +1,8 @@
 #!/usr/bin/env swift
 //
-// Renders the brutalist `>_` app icon at all macOS sizes.
-// Run once from repo root: `swift scripts/generate-icon.swift`
+// Renders the brutalist app icon: green SF Symbol `radio.fill` on a black
+// squircle, matching the menu-bar icon style.
+// Run from repo root: `swift scripts/generate-icon.swift`
 //
 
 import Cocoa
@@ -44,27 +45,34 @@ func drawIcon(pixelSize: Int) -> CGImage? {
     ctx.setFillColor(red: 0.047, green: 0.047, blue: 0.047, alpha: 1.0)
     ctx.fillPath()
 
-    // 2. Green `>_` glyph centered, mono-bold.
-    let text = ">_"
-    let fontSize = CGFloat(size) * 0.45
-    let font = NSFont.monospacedSystemFont(ofSize: fontSize, weight: .bold)
-    let color = NSColor(red: 0, green: 1, blue: 0, alpha: 1)
-    let attrs: [NSAttributedString.Key: Any] = [
-        .font: font,
-        .foregroundColor: color,
-    ]
-    let attributed = NSAttributedString(string: text, attributes: attrs)
-    let textSize = attributed.size()
-    let textRect = CGRect(
-        x: (CGFloat(size) - textSize.width) / 2,
-        y: (CGFloat(size) - textSize.height) / 2,
-        width: textSize.width,
-        height: textSize.height
+    // 2. Green `radio.fill` SF Symbol centered.
+    // Target ~58% of icon size for the symbol — leaves brutalist breathing room.
+    let symbolPointSize = CGFloat(size) * 0.58
+    let config = NSImage.SymbolConfiguration(pointSize: symbolPointSize, weight: .medium)
+    let green = NSColor(red: 0, green: 1, blue: 0, alpha: 1)
+    guard let baseSymbol = NSImage(systemSymbolName: "radio.fill", accessibilityDescription: nil)?
+            .withSymbolConfiguration(config) else {
+        return nil
+    }
+    // Tint the symbol to brutal green.
+    let tinted = NSImage(size: baseSymbol.size, flipped: false) { rect in
+        green.set()
+        rect.fill(using: .sourceOver)
+        baseSymbol.draw(in: rect, from: .zero, operation: .destinationIn, fraction: 1.0)
+        return true
+    }
+
+    let symbolSize = tinted.size
+    let symbolRect = CGRect(
+        x: (CGFloat(size) - symbolSize.width) / 2,
+        y: (CGFloat(size) - symbolSize.height) / 2,
+        width: symbolSize.width,
+        height: symbolSize.height
     )
 
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(cgContext: ctx, flipped: false)
-    attributed.draw(in: textRect)
+    tinted.draw(in: symbolRect, from: .zero, operation: .sourceOver, fraction: 1.0)
     NSGraphicsContext.restoreGraphicsState()
 
     return ctx.makeImage()
