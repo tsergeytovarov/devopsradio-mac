@@ -118,14 +118,14 @@ struct ControlsView: View {
     // MARK: - Footer
     private var footer: some View {
         HStack {
-            footerButton("[ Settings… ]") { openSettings() }
+            footerButton("[ \(NSLocalizedString("Settings…", comment: "")) ]") { openSettings() }
             Spacer()
-            footerButton("[ Quit ]") { NSApplication.shared.terminate(nil) }
+            footerButton("[ \(NSLocalizedString("Quit", comment: "")) ]") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q", modifiers: .command)
         }
     }
 
-    private func footerButton(_ label: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+    private func footerButton(_ label: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(label)
                 .font(BrutalFont.label)
