@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import os
 
@@ -9,6 +10,7 @@ struct DevOpsRadioApp: App {
     @StateObject private var launchAtLogin = LaunchAtLogin.shared
 
     private static let logger = Logger(subsystem: "dev.devopsradio.menubar", category: "url")
+    private let urlEventHandler = URLEventHandler()
 
     init() {
         NowPlayingController.shared.attach(to: RadioEngine.shared)
@@ -16,6 +18,16 @@ struct DevOpsRadioApp: App {
         ScheduleController.shared.attach(to: RadioEngine.shared)
         StatusService.shared.start(foreground: false)
         LaunchAtLogin.shared.refresh()
+
+        // SwiftUI's `onOpenURL` doesn't fire reliably for `LSUIElement` apps with
+        // no visible window. Hook the AppleEvent directly so URLs work even when
+        // the menu-bar popover is closed.
+        NSAppleEventManager.shared().setEventHandler(
+            urlEventHandler,
+            andSelector: #selector(URLEventHandler.handleAppleEvent(_:withReplyEvent:)),
+            forEventClass: AEEventClass(kInternetEventClass),
+            andEventID: AEEventID(kAEGetURL)
+        )
     }
 
     var body: some Scene {
@@ -40,10 +52,10 @@ struct DevOpsRadioApp: App {
     }
 
     /// Dispatches `devopsradio://play` and `devopsradio://stop` to the engine.
-    /// Attached to both scenes because SwiftUI's URL routing varies by macOS version
-    /// for menu-bar / Settings windows; the handler is idempotent.
+    /// Called from the AppleEvent handler (primary path) and from `onOpenURL`
+    /// on both scenes (belt-and-suspenders); the handler is idempotent.
     @MainActor
-    private static func handleURL(_ url: URL) {
+    fileprivate static func handleURL(_ url: URL) {
         logger.info("onOpenURL: \(url.absoluteString, privacy: .public)")
         guard url.scheme == "devopsradio" else { return }
         switch url.host {
@@ -53,6 +65,23 @@ struct DevOpsRadioApp: App {
             RadioEngine.shared.stop()
         default:
             logger.debug("unknown URL host: \(url.host ?? "nil", privacy: .public)")
+        }
+    }
+}
+
+private final class URLEventHandler: NSObject {
+    private static let logger = Logger(subsystem: "dev.devopsradio.menubar", category: "url")
+
+    @objc func handleAppleEvent(_ event: NSAppleEventDescriptor, withReplyEvent: NSAppleEventDescriptor) {
+        guard
+            let urlString = event.paramDescriptor(forKeyword: AEKeyword(keyDirectObject))?.stringValue,
+            let url = URL(string: urlString)
+        else {
+            Self.logger.error("AppleEvent GetURL: missing or unparseable URL")
+            return
+        }
+        Task { @MainActor in
+            DevOpsRadioApp.handleURL(url)
         }
     }
 }
