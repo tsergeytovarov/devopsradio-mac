@@ -12,6 +12,8 @@ struct ControlsView: View {
             Divider()
             volumeBlock
             Divider()
+            asmrBlock
+            Divider()
             footer
         }
         .padding(14)
@@ -62,11 +64,28 @@ struct ControlsView: View {
         .keyboardShortcut(.space, modifiers: [])
     }
 
-    // MARK: - Volume
+    // MARK: - Main volume
     private var volumeBlock: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Volume").font(.caption).foregroundStyle(.secondary)
             Slider(value: $engine.mainVolume, in: 0...1)
+        }
+    }
+
+    // MARK: - ASMR
+    private var asmrBlock: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Ambient layers").font(.caption).foregroundStyle(.secondary)
+            Toggle(isOn: $engine.keyboardOn) {
+                Label("Keyboard ASMR", systemImage: "keyboard")
+            }
+            Toggle(isOn: $engine.cafeOn) {
+                Label("Cafe Ambience", systemImage: "cup.and.saucer")
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("ASMR volume").font(.caption).foregroundStyle(.secondary)
+                Slider(value: $engine.asmrVolume, in: 0...1)
+            }
         }
     }
 
