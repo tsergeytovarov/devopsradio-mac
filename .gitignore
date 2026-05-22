@@ -23,3 +23,6 @@ dist/
 
 # Claude Code session artifacts
 .claude/
+
+# Superpowers brainstorm artifacts
+.superpowers/
