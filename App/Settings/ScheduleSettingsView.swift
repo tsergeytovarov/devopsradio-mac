@@ -56,24 +56,11 @@ struct ScheduleSettingsView: View {
     }
 
     private func timePicker(label: LocalizedStringKey, hour: Binding<Int>, minute: Binding<Int>) -> some View {
-        let combined = Binding<Date>(
-            get: {
-                var c = DateComponents(); c.hour = hour.wrappedValue; c.minute = minute.wrappedValue
-                return Calendar.current.date(from: c) ?? Date()
-            },
-            set: { newDate in
-                let c = Calendar.current.dateComponents([.hour, .minute], from: newDate)
-                hour.wrappedValue = c.hour ?? 0
-                minute.wrappedValue = c.minute ?? 0
-            }
-        )
-        return HStack(spacing: 6) {
+        HStack(spacing: 8) {
             Text(label)
                 .font(BrutalFont.label)
                 .foregroundStyle(Color.brutalMuted)
-            DatePicker("", selection: combined, displayedComponents: .hourAndMinute)
-                .labelsHidden()
-                .accentColor(Color.brutalGreen)
+            BrutalTimeField(hour: hour, minute: minute)
         }
     }
 
