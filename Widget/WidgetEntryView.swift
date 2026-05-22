@@ -71,7 +71,7 @@ struct WidgetEntryView: View {
     }
 
     private var toggleButton: some View {
-        Link(destination: URL(string: "devopsradio://toggle")!) {
+        Link(destination: URL(string: "devopsradiomac://toggle")!) {
             HStack(spacing: 6) {
                 Spacer(minLength: 0)
                 Text("[ ⏯ ")

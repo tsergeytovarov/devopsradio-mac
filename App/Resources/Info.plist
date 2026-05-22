@@ -25,7 +25,7 @@
 			<string>dev.devopsradio.menubar.url</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>devopsradio</string>
+				<string>devopsradiomac</string>
 			</array>
 		</dict>
 	</array>

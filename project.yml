@@ -48,7 +48,7 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: dev.devopsradio.menubar.url
             CFBundleURLSchemes:
-              - devopsradio
+              - devopsradiomac
     entitlements:
       path: App/Resources/DevOpsRadio.entitlements
       properties:
