@@ -30,7 +30,7 @@ struct ControlsView: View {
                 .font(.caption.bold())
             Spacer()
             if let n = status.listeners {
-                Text("\(n) listener\(n == 1 ? "" : "s")")
+                Text("\(n) listener")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
