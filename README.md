@@ -2,7 +2,6 @@
 
 Нативный меню-бар клиент для [devopsradio.ru](https://devopsradio.ru/) — AI-генерируемое ambient-радио для фокусной работы. Brutalist CLI-стиль в одной эстетике с сайтом.
 
-[![CI](https://github.com/tsergeytovarov/devopsradio-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/tsergeytovarov/devopsradio-mac/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/tsergeytovarov/devopsradio-mac?include_prereleases&sort=semver)](https://github.com/tsergeytovarov/devopsradio-mac/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -146,8 +145,16 @@ Shared/          — код и ресурсы, используемые обои
 docs/superpowers/ — design-спеки, планы имплементации, история решений
 scripts/         — build / codesign / DMG / icon-generator
 Casks/devopsradio.rb — Homebrew Cask формула
-.github/workflows/ — CI (PR + main) и release (тэг → DMG)
 ```
+
+Релиз делается вручную:
+
+```bash
+make release
+gh release create vX.Y.Z dist/DevOpsRadio-vX.Y.Z.dmg dist/SHA256SUMS.txt --title "DevOpsRadio vX.Y.Z" --notes "..."
+```
+
+После релиза не забудь обновить `Casks/devopsradio.rb` (version + sha256) и закоммитить в main.
 
 Сборка:
 
@@ -168,7 +175,7 @@ Xcode-проект генерируется `xcodegen` из `project.yml` — н
 - `ServiceManagement` (`SMAppService.mainApp`) для автозапуска.
 - `WidgetKit` + `Link(url:)` для виджета (URL-схема → host).
 - [`KeyboardShortcuts`](https://github.com/sindresorhus/KeyboardShortcuts) для глобальных хоткеев.
-- XcodeGen, GitHub Actions, `create-dmg`.
+- XcodeGen, `create-dmg`.
 
 ### Тесты
 
