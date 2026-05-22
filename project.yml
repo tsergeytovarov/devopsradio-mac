@@ -45,6 +45,10 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSHumanReadableCopyright: "MIT License — see LICENSE file"
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.devopsradio.menubar.url
+            CFBundleURLSchemes:
+              - devopsradio
     entitlements:
       path: App/Resources/DevOpsRadio.entitlements
       properties:
