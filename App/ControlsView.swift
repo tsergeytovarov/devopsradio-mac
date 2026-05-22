@@ -3,6 +3,7 @@ import SwiftUI
 struct ControlsView: View {
     @EnvironmentObject var engine: RadioEngine
     @EnvironmentObject var status: StatusService
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -102,6 +103,7 @@ struct ControlsView: View {
     // MARK: - Footer
     private var footer: some View {
         HStack {
+            Button("Settings…") { openSettings() }
             Spacer()
             Button("Quit") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q", modifiers: .command)
