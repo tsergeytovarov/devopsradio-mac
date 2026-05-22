@@ -156,6 +156,13 @@
         "ru" : { "stringUnit" : { "state" : "translated", "value" : "ИГРАТЬ" } }
       }
     },
+    "PLAY/STOP" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "PLAY/STOP" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "ИГРАТЬ/СТОП" } }
+      }
+    },
     "Open System Settings → General → Login Items to manage this manually." : {
       "extractionState" : "manual",
       "localizations" : {

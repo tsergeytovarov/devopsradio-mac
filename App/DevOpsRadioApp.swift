@@ -63,6 +63,8 @@ struct DevOpsRadioApp: App {
             RadioEngine.shared.play()
         case "stop":
             RadioEngine.shared.stop()
+        case "toggle":
+            RadioEngine.shared.toggle()
         default:
             logger.debug("unknown URL host: \(url.host ?? "nil", privacy: .public)")
         }

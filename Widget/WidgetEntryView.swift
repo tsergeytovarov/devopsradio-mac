@@ -19,8 +19,7 @@ struct WidgetEntryView: View {
         VStack(alignment: .leading, spacing: 10) {
             statusRow
             Divider().background(Color.brutalBorder)
-            playButton
-            stopButton
+            toggleButton
             Spacer(minLength: 0)
             brand
         }
@@ -34,10 +33,7 @@ struct WidgetEntryView: View {
         VStack(alignment: .leading, spacing: 10) {
             statusRow
             Divider().background(Color.brutalBorder)
-            HStack(spacing: 10) {
-                playButton
-                stopButton
-            }
+            toggleButton
             Spacer(minLength: 0)
             brand
         }
@@ -74,36 +70,26 @@ struct WidgetEntryView: View {
         }
     }
 
-    private var playButton: some View {
-        Link(destination: URL(string: "devopsradio://play")!) {
-            buttonLabel(symbol: "▶", text: "PLAY")
+    private var toggleButton: some View {
+        Link(destination: URL(string: "devopsradio://toggle")!) {
+            HStack(spacing: 6) {
+                Spacer(minLength: 0)
+                Text("[ ⏯ ")
+                    .font(BrutalFont.title)
+                    .foregroundStyle(Color.brutalGreen)
+                Text("PLAY/STOP")
+                    .font(BrutalFont.title)
+                    .foregroundStyle(Color.brutalGreen)
+                Text(" ]")
+                    .font(BrutalFont.title)
+                    .foregroundStyle(Color.brutalGreen)
+                Spacer(minLength: 0)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 10)
+            .background(Color.elevateBlack)
+            .brutalBorder(color: Color.brutalGreen)
         }
-    }
-
-    private var stopButton: some View {
-        Link(destination: URL(string: "devopsradio://stop")!) {
-            buttonLabel(symbol: "◼", text: "STOP")
-        }
-    }
-
-    private func buttonLabel(symbol: String, text: LocalizedStringKey) -> some View {
-        HStack(spacing: 6) {
-            Spacer(minLength: 0)
-            Text("[ \(symbol) ")
-                .font(BrutalFont.title)
-                .foregroundStyle(Color.brutalGreen)
-            Text(text)
-                .font(BrutalFont.title)
-                .foregroundStyle(Color.brutalGreen)
-            Text(" ]")
-                .font(BrutalFont.title)
-                .foregroundStyle(Color.brutalGreen)
-            Spacer(minLength: 0)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
-        .background(Color.elevateBlack)
-        .brutalBorder(color: Color.brutalGreen)
     }
 
     private var brand: some View {
