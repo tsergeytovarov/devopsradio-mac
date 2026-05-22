@@ -14,6 +14,8 @@ Native menu bar app for [devopsradio.ru](https://devopsradio.ru/) — AI-generat
 - Launch at login (toggle in Settings → Startup)
 - Russian + English UI (follows system language)
 - Brutalist CLI-style design matching [devopsradio.ru](https://devopsradio.ru)
+- Desktop widget (Small / Medium) with LIVE status, listener count, and Play / Stop toggle
+- URL scheme `devopsradiomac://play`, `devopsradiomac://stop`, `devopsradiomac://toggle` for integration with Shortcuts, Alfred, etc.
 
 ## Install
 
