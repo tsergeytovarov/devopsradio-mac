@@ -1,99 +1,115 @@
-# DevOpsRadio for macOS
+# DevOpsRadio для macOS
 
-Native menu-bar client for [devopsradio.ru](https://devopsradio.ru/) — AI-generated ambient radio for focus. Brutalist CLI-style design matching the upstream site.
+Нативный меню-бар клиент для [devopsradio.ru](https://devopsradio.ru/) — AI-генерируемое ambient-радио для фокусной работы. Brutalist CLI-стиль в одной эстетике с сайтом.
 
 [![CI](https://github.com/tsergeytovarov/devopsradio-mac/actions/workflows/ci.yml/badge.svg)](https://github.com/tsergeytovarov/devopsradio-mac/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/tsergeytovarov/devopsradio-mac?include_prereleases&sort=semver)](https://github.com/tsergeytovarov/devopsradio-mac/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## What is this?
+## Кредиты
 
-A lightweight macOS app that lives in your menu bar. Press a global hotkey, click a widget, or toggle from the popup — the stream starts. ASMR layers (keyboard, cafe) mix on top of the main track. Schedule it to auto-start at 9 AM on weekdays. Everything Russian or English, follows your system locale.
+Радиостанцию [**devopsradio.ru**](https://devopsradio.ru/) сделал [**@boombick** (Андрей Синицын)](https://andrey.sinits.in) — это его музыка, бренд и стрим. Этот macOS-клиент — неофициальный, написан как фанатская обвязка поверх открытого Icecast-сервера и сохраняет визуальную эстетику оригинального сайта.
 
-Distributed as an ad-hoc-signed DMG. No Apple Developer Program account needed.
+Клиент собирает и поддерживает [@tsergeytovarov](https://github.com/tsergeytovarov). MIT лицензия.
 
-## Features
+## Что это
 
-- 🎵 **Play / stop** the live stream from your menu bar.
-- 🎚️ **Independent volume** for the main stream and ambient layers.
-- ⌨️ **Keyboard ASMR** and ☕ **Coffee shop ambience** loop layers.
-- ⏰ **Auto on/off schedule** (e.g., 9–18 on weekdays, weekday picker, locale-aware names).
-- ⌨️ **Global hotkeys**, rebindable (default `⌃⌥Space` for play/stop).
-- 🎛️ **Media-key support** (Play/Pause from keyboard, Now Playing on Lock Screen / Control Center).
-- 🖥️ **Desktop widget** (Small / Medium) with LIVE status, listener count, uptime, and a one-tap play/stop button.
-- 🔗 **URL scheme** `devopsradiomac://play | stop | toggle` for Shortcuts, Alfred, Stream Deck integration.
-- 🚀 **Launch at login** (toggle in Settings → Startup).
-- 🌐 **Russian + English UI**, follows the system language.
-- 🎨 **Brutalist CLI aesthetic** — dark background, mono font, ASCII volume bars, `[x]/[ ]` checkboxes.
+Лёгкое macOS-приложение, живущее в меню-баре. Жмёшь глобальный хоткей, кликаешь виджет или тыкаешь в попап — стрим включается. ASMR-слои (клавиатура, кафе) подмешиваются поверх основного трека. Можно настроить расписание: автостарт в 9 утра по будням, автоостановка в 18. Интерфейс на русском или английском — следует системной локали.
 
-## Install
+Поставляется как ad-hoc-подписанный DMG. Apple Developer Program не нужен.
 
-### Homebrew Cask (recommended)
+## Скриншоты
+
+| Меню-бар попап | Расписание |
+|---|---|
+| ![popup](docs/screenshots/popup.png) | ![settings-schedule](docs/screenshots/settings-schedule.png) |
+
+| Виджет Small | Виджет Medium |
+|---|---|
+| ![widget-small](docs/screenshots/widget-small.png) | ![widget-medium](docs/screenshots/widget-medium.png) |
+
+## Возможности
+
+- 🎵 **Play / stop** стрим из меню-бара.
+- 🎚️ **Независимая громкость** основного трека и эмбиент-слоёв.
+- ⌨️ **Клавиатурный ASMR** и ☕ **кафешка** — зацикленные слои поверх стрима.
+- ⏰ **Авто-вкл/выкл по расписанию** (например, 9–18 по будням), с выбором дней недели.
+- ⌨️ **Глобальные хоткеи**, перенастраиваемые (по умолчанию `⌃⌥Space` — play/stop).
+- 🎛️ **Медиа-клавиши** (Play/Pause на клавиатуре, Now Playing в Control Center и на Lock Screen).
+- 🖥️ **Десктопный виджет** (Small / Medium): статус LIVE, число слушателей, uptime эфира, одна кнопка play/stop.
+- 🔗 **URL-схема** `devopsradiomac://play | stop | toggle` для интеграции с Shortcuts, Alfred, Stream Deck.
+- 🚀 **Запуск при входе в систему** (Settings → Запуск).
+- 🌐 **Русский и английский интерфейс**, выбирается по системному языку.
+- 🎨 **Brutalist CLI-эстетика** — тёмный фон, моноширинный шрифт, ASCII-полосы громкости, `[x]/[ ]` чекбоксы.
+
+## Установка
+
+### Homebrew Cask (рекомендуется)
 
 ```bash
 brew tap tsergeytovarov/devopsradio-mac https://github.com/tsergeytovarov/devopsradio-mac
 brew install --cask devopsradio
 ```
 
-The cask downloads the latest signed-ad-hoc DMG from GitHub Releases, extracts the app, and places it in `/Applications`. To update:
+Cask качает свежий DMG из GitHub Releases, распаковывает приложение, кладёт в `/Applications` и снимает quarantine-флаг автоматически. Обновление:
 
 ```bash
 brew update && brew upgrade --cask devopsradio
 ```
 
-### From Releases (manual)
+### Вручную из Releases
 
-1. Download the latest `DevOpsRadio-vX.Y.Z.dmg` from [Releases](https://github.com/tsergeytovarov/devopsradio-mac/releases/latest).
-2. Open the DMG, drag `DevOpsRadio.app` to `/Applications`.
-3. **First launch:** right-click → **Open** → confirm. Required because the app is not signed with an Apple Developer ID. One-time prompt.
-4. Click the radio icon in the menu bar.
+1. Скачай свежий `DevOpsRadio-vX.Y.Z.dmg` со страницы [Releases](https://github.com/tsergeytovarov/devopsradio-mac/releases/latest).
+2. Открой DMG, перетащи `DevOpsRadio.app` в `/Applications`.
+3. **Первый запуск:** правый клик → **Open** → подтверди. Это нужно потому, что приложение не подписано Apple Developer ID. Один раз.
+4. Иконка радио появится в меню-баре.
 
-> If you see *"DevOpsRadio is damaged and can't be opened"*:
+> Если выскочило *«DevOpsRadio is damaged and can't be opened»*:
 > `xattr -dr com.apple.quarantine /Applications/DevOpsRadio.app`
 
-### From source
+### Из исходников
 
-Requirements: macOS 14+, Xcode 15+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+Требования: macOS 14+, Xcode 15+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```bash
 brew install xcodegen create-dmg
 git clone https://github.com/tsergeytovarov/devopsradio-mac.git
 cd devopsradio-mac
-make run        # Debug build, launches the app
-make test       # Run XCTest suite (10 tests)
-make release    # Builds + ad-hoc signs + packages DMG into dist/
+make run        # Debug-сборка + запуск
+make test       # XCTest, 10 тестов
+make release    # Release + ad-hoc подпись + упаковка DMG в dist/
 ```
 
-## Usage
+## Использование
 
-### Menu bar
+### Меню-бар
 
-Click the radio icon → popup opens with:
-- Status indicator (`LIVE` / `OFF` / `RECONNECTING…`) and listener count.
-- Big Play / Stop button.
-- Main volume slider (ASCII `▓▓▓▓░░░░` style, drag to set).
-- Two ambient toggles (Keyboard ASMR, Cafe Ambience) — only active while the main stream plays.
-- ASMR volume slider, applies to both layers.
-- Settings… / Quit.
+Клик по иконке радио → попап с:
+- Индикатор статуса (`В ЭФИРЕ` / `ВЫКЛ` / `ПЕРЕПОДКЛЮЧЕНИЕ…`) и счётчик слушателей.
+- Большая кнопка Play / Stop.
+- Слайдер основной громкости (ASCII `▓▓▓▓░░░░`, тянется мышью).
+- Два эмбиент-тогла (Клавиатура, Кафе) — активны только когда играет основной стрим.
+- Слайдер ASMR-громкости, действует на оба слоя.
+- Настройки… / Выход.
 
-### Widget
+### Виджет
 
-Right-click on the desktop → **Edit Widgets** → search **DevOpsRadio** → drag Small or Medium onto your desktop.
+Правый клик на десктопе → **Edit Widgets** → найди **DevOpsRadio** → перетащи Small или Medium на десктоп.
 
-- **Small:** status row + big Play/Stop button + brand caption.
-- **Medium:** status row with uptime ticker + Play/Stop button + brand caption.
+- **Small:** статус-строка + большая Play/Stop кнопка + бренд внизу.
+- **Medium:** статус-строка с uptime тикером + Play/Stop кнопка + бренд.
 
-Tap the button anywhere — the host app receives a `devopsradiomac://toggle` URL and toggles playback. If the host isn't running, it gets launched first (~1–2 s).
+Тыкаешь кнопку — host получает URL `devopsradiomac://toggle` и переключает воспроизведение. Если host не запущен — macOS его запустит первым (~1–2 секунды).
 
-> **Note:** the widget shows the server's stream status (broadcast is live), not your local player state. With no App Group entitlement (deliberate constraint), the widget can't observe the host's `isPlaying`.
+> **Важно:** виджет показывает статус серверного стрима (идёт ли эфир), а не локальный плеер. Без App Group entitlement (преднамеренное ограничение) виджет не видит состояние `isPlaying` хоста.
 
-### Global hotkeys
+### Глобальные хоткеи
 
-Defaults: `⌃⌥Space` (Control-Option-Space) → play/stop. Keyboard ASMR and Cafe ASMR toggle keys are unbound by default — set them in Settings → Hotkeys.
+По умолчанию: `⌃⌥Space` (Control-Option-Space) → play/stop. Тоглы Keyboard ASMR и Cafe ASMR не назначены — задай через Settings → Хоткеи.
 
-### URL scheme
+### URL-схема
 
-Trigger playback from anywhere — terminal, Shortcuts, Alfred, Stream Deck, Keyboard Maestro:
+Триггер плеера из любого места — терминал, Shortcuts, Alfred, Stream Deck, Keyboard Maestro:
 
 ```bash
 open "devopsradiomac://play"
@@ -101,74 +117,69 @@ open "devopsradiomac://stop"
 open "devopsradiomac://toggle"
 ```
 
-If the host app is running, the action is instant. If not, the host is launched first, then the action runs (~1–2 s).
+Если host запущен — действие мгновенно. Если нет — host запускается первым, затем действие (~1–2 с).
 
-### Schedule
+### Расписание
 
-Settings → Schedule → flip **Enable schedule**, pick start/stop times, choose weekdays. The app:
-- Auto-starts the stream at the start time.
-- Auto-stops at the stop time.
-- Recomputes the next event on system sleep/wake.
+Settings → Расписание → включи **Включить расписание**, поставь время старта/стопа, выбери дни недели. Приложение:
+- Автостартует стрим в start-время.
+- Автоостанавливает в stop-время.
+- Пересчитывает ближайшее событие после пробуждения системы.
 
-### Launch at login
+### Запуск при входе
 
-Settings → Startup → flip **Launch at login**. The app registers with `SMAppService.mainApp`; the entry appears under *System Settings → General → Login Items*. Disabling it from either place keeps the two in sync.
+Settings → Запуск → включи **Запуск при входе в систему**. Приложение регистрируется через `SMAppService.mainApp`; запись появится в *System Settings → General → Login Items*. Выключение из любого места синхронизируется в оба.
 
-## Develop
+## Разработка
 
-Project structure:
+Структура:
 
 ```
-App/             — host (menu bar) Swift sources
-  Settings/      — Settings tabs (Hotkeys, Schedule, Startup, About)
-  Tests/         — XCTest unit tests
-  Views/         — custom brutalist controls (ASCIIVolumeBar, ASCIICheckbox, BrutalTimeField)
-  Resources/     — Info.plist, entitlements, app icon
+App/             — хост (меню-бар) Swift sources
+  Settings/      — табы настроек (Хоткеи, Расписание, Запуск, About)
+  Tests/         — XCTest unit-тесты
+  Views/         — кастомные brutalist-контролы (ASCIIVolumeBar, ASCIICheckbox, BrutalTimeField)
+  Resources/     — Info.plist, entitlements, иконка
 Widget/          — widget extension
-Shared/          — code & resources used by both targets
+Shared/          — код и ресурсы, используемые обоими таргетами
   Resources/Localizable.xcstrings — String Catalog (en + ru)
-docs/superpowers/ — design specs, implementation plans, decision history
+docs/superpowers/ — design-спеки, планы имплементации, история решений
 scripts/         — build / codesign / DMG / icon-generator
-.github/workflows/ — CI (PR + main builds) and release (tag push → DMG)
+Casks/devopsradio.rb — Homebrew Cask формула
+.github/workflows/ — CI (PR + main) и release (тэг → DMG)
 ```
 
-Build with:
+Сборка:
 
 ```bash
-make build      # Debug build
-make test       # Unit tests
-make release    # Release DMG into dist/
-make clean      # Wipe build/dist/xcodeproj
+make build      # Debug
+make test       # Unit-тесты
+make release    # Release DMG в dist/
+make clean      # Снести build/dist/xcodeproj
 ```
 
-The Xcode project is generated by `xcodegen` from `project.yml` — never edit `.xcodeproj` by hand.
+Xcode-проект генерируется `xcodegen` из `project.yml` — никогда не редактируй `.xcodeproj` руками.
 
-### Tech stack
+### Стек
 
 - Swift 5.9, SwiftUI, `MenuBarExtra` (macOS 14+).
-- `AVFoundation` (AVPlayer for main stream, AVAudioPlayer for looping ASMR).
-- `MediaPlayer` (`MPNowPlayingInfoCenter`, `MPRemoteCommandCenter`) for media keys.
-- `ServiceManagement` (`SMAppService.mainApp`) for launch-at-login.
-- `WidgetKit` + `Link(url:)` for the widget (URL scheme delivery to host).
-- [`KeyboardShortcuts`](https://github.com/sindresorhus/KeyboardShortcuts) for global hotkeys.
+- `AVFoundation` (AVPlayer для основного стрима, AVAudioPlayer для зацикленных ASMR).
+- `MediaPlayer` (`MPNowPlayingInfoCenter`, `MPRemoteCommandCenter`) для медиа-клавиш.
+- `ServiceManagement` (`SMAppService.mainApp`) для автозапуска.
+- `WidgetKit` + `Link(url:)` для виджета (URL-схема → host).
+- [`KeyboardShortcuts`](https://github.com/sindresorhus/KeyboardShortcuts) для глобальных хоткеев.
 - XcodeGen, GitHub Actions, `create-dmg`.
 
-### Tests
+### Тесты
 
-10 unit tests covering Icecast JSON parsing (single object / array source / missing source) and Schedule next-event math. `make test`.
+10 unit-тестов на парсинг Icecast JSON (single object / array source / missing source) и Schedule next-event math. `make test`.
 
-## Known limitations
+## Известные ограничения
 
-- **Widget doesn't observe host state.** Shows server's stream status. Toggle button is fire-and-forget. App Group IPC requires Apple Developer Team — deliberate scope cut.
-- **First-launch friction.** Without Developer ID signing + notarization, Gatekeeper requires right-click → Open the first time.
-- **Some library strings not translated.** The `KeyboardShortcuts` recorder shows English ("Record Shortcut") even in Russian locale.
+- **Виджет не видит состояние плеера.** Показывает только серверный статус стрима. Кнопка toggle — fire-and-forget. App Group IPC требует Apple Developer Team — намеренный scope cut.
+- **Frictional первый запуск.** Без Developer ID подписи и нотаризации Gatekeeper требует правый-клик → Open в первый раз.
+- **Некоторые строки библиотек не переведены.** Рекордер `KeyboardShortcuts` показывает английское «Record Shortcut» даже на русской локали.
 
-## Credits
+## Лицензия
 
-DevOpsRadio is created by [@boombick](https://andrey.sinits.in) (Andrey Sinitsyn). This is an unofficial native macOS client — the stream, music, and brand belong to the original author.
-
-This client is built and maintained by [@tsergeytovarov](https://github.com/tsergeytovarov).
-
-## License
-
-[MIT](LICENSE). Use it, fork it, ship it.
+[MIT](LICENSE). Используй, форки, шипай.
