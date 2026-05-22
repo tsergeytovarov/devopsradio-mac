@@ -1,0 +1,44 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build-release:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install tools
+        run: brew install xcodegen create-dmg
+
+      - name: Build app
+        run: ./scripts/build.sh
+
+      - name: Ad-hoc sign
+        run: ./scripts/codesign-adhoc.sh
+
+      - name: Package DMG
+        run: ./scripts/package-dmg.sh "${GITHUB_REF_NAME}"
+
+      - name: Compute checksum
+        working-directory: dist
+        run: shasum -a 256 *.dmg > SHA256SUMS.txt
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dmg
+            dist/SHA256SUMS.txt
+          generate_release_notes: true
+          body: |
+            ## Installation
+            1. Download the DMG below.
+            2. Open it and drag DevOpsRadio to Applications.
+            3. First launch: right-click the app → **Open** → confirm. Required because the app is not signed with an Apple Developer ID.
+            4. Click the radio icon in your menu bar.
+
+            If you see *"DevOpsRadio is damaged and can't be opened"*, run in Terminal:
+            `xattr -dr com.apple.quarantine /Applications/DevOpsRadio.app`
