@@ -75,7 +75,15 @@ struct ControlsView: View {
     // MARK: - ASMR
     private var asmrBlock: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Ambient layers").font(.caption).foregroundStyle(.secondary)
+            HStack {
+                Text("Ambient layers").font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                if !engine.isPlaying {
+                    Text("requires Play")
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                }
+            }
             Toggle(isOn: $engine.keyboardOn) {
                 Label("Keyboard ASMR", systemImage: "keyboard")
             }
@@ -87,6 +95,8 @@ struct ControlsView: View {
                 Slider(value: $engine.asmrVolume, in: 0...1)
             }
         }
+        .disabled(!engine.isPlaying)
+        .opacity(engine.isPlaying ? 1.0 : 0.5)
     }
 
     // MARK: - Footer

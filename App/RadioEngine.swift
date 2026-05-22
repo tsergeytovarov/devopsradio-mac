@@ -24,13 +24,13 @@ final class RadioEngine: ObservableObject {
     }
     @Published var keyboardOn: Bool = false {
         didSet {
-            applyKeyboard()
+            applyAudibility()
             persist()
         }
     }
     @Published var cafeOn: Bool = false {
         didSet {
-            applyCafe()
+            applyAudibility()
             persist()
         }
     }
@@ -67,6 +67,7 @@ final class RadioEngine: ObservableObject {
         }
         main.play()
         isPlaying = true
+        applyAudibility()
     }
 
     func stop() {
@@ -74,21 +75,23 @@ final class RadioEngine: ObservableObject {
         main.replaceCurrentItem(with: nil)
         isPlaying = false
         isBuffering = false
+        applyAudibility()
     }
 
     func toggle() { isPlaying ? stop() : play() }
 
     // MARK: - ASMR
-    private func applyKeyboard() {
-        guard let kbd else { return }
-        kbd.volume = asmrVolume
-        if keyboardOn { kbd.play() } else { kbd.pause() }
-    }
-
-    private func applyCafe() {
-        guard let cafe else { return }
-        cafe.volume = asmrVolume
-        if cafeOn { cafe.play() } else { cafe.pause() }
+    /// Drives the ASMR layers off (isPlaying, keyboardOn, cafeOn).
+    /// When the main stream is stopped, all ASMR layers are silent regardless of toggles.
+    private func applyAudibility() {
+        if isPlaying {
+            applyASMRVolume()
+            if keyboardOn { kbd?.play() } else { kbd?.pause() }
+            if cafeOn { cafe?.play() } else { cafe?.pause() }
+        } else {
+            kbd?.pause()
+            cafe?.pause()
+        }
     }
 
     private func applyASMRVolume() {
@@ -117,8 +120,7 @@ final class RadioEngine: ObservableObject {
                 await MainActor.run {
                     self.kbd = self.makeLoopingPlayer(url: kbdURL)
                     self.cafe = self.makeLoopingPlayer(url: cafeURL)
-                    if self.keyboardOn { self.kbd?.play() }
-                    if self.cafeOn { self.cafe?.play() }
+                    self.applyAudibility()
                 }
             } catch {
                 self?.logger.error("ASMR prefetch failed: \(error.localizedDescription, privacy: .public)")
