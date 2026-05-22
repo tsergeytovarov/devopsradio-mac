@@ -13,35 +13,60 @@ final class RadioEngine: ObservableObject {
     @Published var mainVolume: Float = 0.7 {
         didSet {
             main.volume = mainVolume
-            persistVolumes()
+            persist()
+        }
+    }
+    @Published var asmrVolume: Float = 0.3 {
+        didSet {
+            applyASMRVolume()
+            persist()
+        }
+    }
+    @Published var keyboardOn: Bool = false {
+        didSet {
+            applyKeyboard()
+            persist()
+        }
+    }
+    @Published var cafeOn: Bool = false {
+        didSet {
+            applyCafe()
+            persist()
         }
     }
 
-    // MARK: - Private players & state
+    // MARK: - Players
     private var main: AVPlayer
+    private var kbd: AVAudioPlayer?
+    private var cafe: AVAudioPlayer?
     private var cancellables: Set<AnyCancellable> = []
     private let logger = Logger(subsystem: "dev.devopsradio.menubar", category: "engine")
 
-    private static let mainVolumeKey = "mainVolume"
+    // MARK: - Persistence keys
+    private enum Key {
+        static let mainVolume = "mainVolume"
+        static let asmrVolume = "asmrVolume"
+        static let keyboardOn = "keyboardOn"
+        static let cafeOn = "cafeOn"
+    }
 
     private init() {
         let item = AVPlayerItem(url: RadioEndpoints.mainStream)
         self.main = AVPlayer(playerItem: item)
         self.main.automaticallyWaitsToMinimizeStalling = true
-        restoreVolumes()
+        restore()
         self.main.volume = mainVolume
         observePlayer()
+        prefetchASMR()
     }
 
-    // MARK: - Commands
+    // MARK: - Main stream commands
     func play() {
-        // Recreate the item if we've stopped — live streams don't resume cleanly.
         if main.currentItem == nil {
             main.replaceCurrentItem(with: AVPlayerItem(url: RadioEndpoints.mainStream))
         }
         main.play()
         isPlaying = true
-        logger.info("play")
     }
 
     func stop() {
@@ -49,11 +74,26 @@ final class RadioEngine: ObservableObject {
         main.replaceCurrentItem(with: nil)
         isPlaying = false
         isBuffering = false
-        logger.info("stop")
     }
 
-    func toggle() {
-        isPlaying ? stop() : play()
+    func toggle() { isPlaying ? stop() : play() }
+
+    // MARK: - ASMR
+    private func applyKeyboard() {
+        guard let kbd else { return }
+        kbd.volume = asmrVolume
+        if keyboardOn { kbd.play() } else { kbd.pause() }
+    }
+
+    private func applyCafe() {
+        guard let cafe else { return }
+        cafe.volume = asmrVolume
+        if cafeOn { cafe.play() } else { cafe.pause() }
+    }
+
+    private func applyASMRVolume() {
+        kbd?.volume = asmrVolume
+        cafe?.volume = asmrVolume
     }
 
     // MARK: - Observation
@@ -67,13 +107,47 @@ final class RadioEngine: ObservableObject {
             .store(in: &cancellables)
     }
 
-    // MARK: - Persistence
-    private func restoreVolumes() {
-        let v = UserDefaults.standard.object(forKey: Self.mainVolumeKey) as? Double
-        if let v { mainVolume = Float(v) }
+    // MARK: - Prefetch
+    private func prefetchASMR() {
+        Task { [weak self] in
+            do {
+                let kbdURL = try await CacheService.shared.fetch(RadioEndpoints.keyboardASMR)
+                let cafeURL = try await CacheService.shared.fetch(RadioEndpoints.cafeASMR)
+                guard let self else { return }
+                await MainActor.run {
+                    self.kbd = self.makeLoopingPlayer(url: kbdURL)
+                    self.cafe = self.makeLoopingPlayer(url: cafeURL)
+                    if self.keyboardOn { self.kbd?.play() }
+                    if self.cafeOn { self.cafe?.play() }
+                }
+            } catch {
+                self?.logger.error("ASMR prefetch failed: \(error.localizedDescription, privacy: .public)")
+            }
+        }
     }
 
-    private func persistVolumes() {
-        UserDefaults.standard.set(Double(mainVolume), forKey: Self.mainVolumeKey)
+    private func makeLoopingPlayer(url: URL) -> AVAudioPlayer? {
+        let p = try? AVAudioPlayer(contentsOf: url)
+        p?.numberOfLoops = -1
+        p?.volume = asmrVolume
+        p?.prepareToPlay()
+        return p
+    }
+
+    // MARK: - Persistence
+    private func restore() {
+        let d = UserDefaults.standard
+        if let v = d.object(forKey: Key.mainVolume) as? Double { mainVolume = Float(v) }
+        if let v = d.object(forKey: Key.asmrVolume) as? Double { asmrVolume = Float(v) }
+        keyboardOn = d.bool(forKey: Key.keyboardOn)
+        cafeOn = d.bool(forKey: Key.cafeOn)
+    }
+
+    private func persist() {
+        let d = UserDefaults.standard
+        d.set(Double(mainVolume), forKey: Key.mainVolume)
+        d.set(Double(asmrVolume), forKey: Key.asmrVolume)
+        d.set(keyboardOn, forKey: Key.keyboardOn)
+        d.set(cafeOn, forKey: Key.cafeOn)
     }
 }
