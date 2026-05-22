@@ -35,6 +35,7 @@ targets:
       - path: Shared
     resources:
       - App/Resources/Assets.xcassets
+      - App/Resources/Localizable.xcstrings
     info:
       path: App/Resources/Info.plist
       properties:

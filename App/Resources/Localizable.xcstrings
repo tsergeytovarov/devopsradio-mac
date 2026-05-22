@@ -1,0 +1,232 @@
+{
+  "sourceLanguage" : "en",
+  "version" : "1.0",
+  "strings" : {
+    "ASMR volume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "ASMR volume" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Громкость ASMR" } }
+      }
+    },
+    "Ambient layers" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ambient layers" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Эмбиент" } }
+      }
+    },
+    "Cafe Ambience" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cafe Ambience" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Кафе" } }
+      }
+    },
+    "DevOpsRadio will start automatically when you log in to your Mac." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "DevOpsRadio will start automatically when you log in to your Mac." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "DevOpsRadio будет запускаться автоматически при входе в систему." } }
+      }
+    },
+    "Days" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Days" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Дни" } }
+      }
+    },
+    "Enable schedule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enable schedule" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Включить расписание" } }
+      }
+    },
+    "Failed: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Failed: %@" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Ошибка: %@" } }
+      }
+    },
+    "Hotkeys" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hotkeys" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Хоткеи" } }
+      }
+    },
+    "Keyboard ASMR" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keyboard ASMR" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Клавиатура" } }
+      }
+    },
+    "LIVE" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "LIVE" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "В ЭФИРЕ" } }
+      }
+    },
+    "Launch at login" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Launch at login" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Запуск при входе в систему" } }
+      }
+    },
+    "Next start in %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next start in %@" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Следующий старт через %@" } }
+      }
+    },
+    "Next stop in %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next stop in %@" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Следующая остановка через %@" } }
+      }
+    },
+    "OFF" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "OFF" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "ВЫКЛ" } }
+      }
+    },
+    "Open System Settings → General → Login Items to manage this manually." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Open System Settings → General → Login Items to manage this manually." } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Откройте Системные настройки → Основные → Объекты входа, чтобы управлять этим вручную." } }
+      }
+    },
+    "Play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Играет" } }
+      }
+    },
+    "Play / Stop:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Play / Stop:" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Воспроизведение:" } }
+      }
+    },
+    "Quit" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Quit" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Выход" } }
+      }
+    },
+    "RECONNECTING…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "RECONNECTING…" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "ПЕРЕПОДКЛЮЧЕНИЕ…" } }
+      }
+    },
+    "Schedule" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Schedule" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Расписание" } }
+      }
+    },
+    "Schedule disabled" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Schedule disabled" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Расписание выключено" } }
+      }
+    },
+    "Settings…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Settings…" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Настройки…" } }
+      }
+    },
+    "Start" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Start" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Старт" } }
+      }
+    },
+    "Startup" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Startup" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Запуск" } }
+      }
+    },
+    "Stop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Stop" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Стоп" } }
+      }
+    },
+    "Toggle Cafe ASMR:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Toggle Cafe ASMR:" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Кафе ASMR:" } }
+      }
+    },
+    "Toggle Keyboard ASMR:" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Toggle Keyboard ASMR:" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Клавиатурный ASMR:" } }
+      }
+    },
+    "Volume" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Volume" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "Громкость" } }
+      }
+    },
+    "requires Play" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "requires Play" } },
+        "ru" : { "stringUnit" : { "state" : "translated", "value" : "нужно нажать Играет" } }
+      }
+    },
+    "%lld listener" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one"   : { "stringUnit" : { "state" : "translated", "value" : "%lld listener" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld listeners" } }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one"   : { "stringUnit" : { "state" : "translated", "value" : "%lld слушатель" } },
+              "few"   : { "stringUnit" : { "state" : "translated", "value" : "%lld слушателя" } },
+              "many"  : { "stringUnit" : { "state" : "translated", "value" : "%lld слушателей" } },
+              "other" : { "stringUnit" : { "state" : "translated", "value" : "%lld слушателей" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
