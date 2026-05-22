@@ -7,6 +7,8 @@ struct SettingsScene: View {
                 .tabItem { Label("Hotkeys", systemImage: "keyboard") }
             ScheduleSettingsView()
                 .tabItem { Label("Schedule", systemImage: "calendar") }
+            StartupSettingsView()
+                .tabItem { Label("Startup", systemImage: "power") }
         }
         .frame(width: 520, height: 340)
     }

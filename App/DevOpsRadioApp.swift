@@ -5,12 +5,14 @@ struct DevOpsRadioApp: App {
     @StateObject private var engine = RadioEngine.shared
     @StateObject private var status = StatusService.shared
     @StateObject private var schedule = ScheduleController.shared
+    @StateObject private var launchAtLogin = LaunchAtLogin.shared
 
     init() {
         NowPlayingController.shared.attach(to: RadioEngine.shared)
         ShortcutsController.shared.attach(to: RadioEngine.shared)
         ScheduleController.shared.attach(to: RadioEngine.shared)
         StatusService.shared.start(foreground: false)
+        LaunchAtLogin.shared.refresh()
     }
 
     var body: some Scene {
@@ -28,6 +30,7 @@ struct DevOpsRadioApp: App {
             SettingsScene()
                 .environmentObject(engine)
                 .environmentObject(schedule)
+                .environmentObject(launchAtLogin)
         }
     }
 }
